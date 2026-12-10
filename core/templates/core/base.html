@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,46 +33,61 @@
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'catalog:movie_list' %}">Movies</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Rentals</a>
+                        <a class="nav-link"
+                           href="{% url 'catalog:movie_list' %}">
+                            Movies
+                        </a>
                     </li>
 
                     {% if user.is_authenticated %}
-                    <li class="nav-item">
-                    <a class="nav-link" href="{% url 'rentals:rental_history' %}">
-                            Customer History
-                    </a>
-                    </li>
-                    {% endif %}
 
-                    {% if user.is_authenticated and user.is_staff %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:profile' %}">
-                            Profile
+                        <a class="nav-link"
+                           href="{% url 'accounts:profile' %}">
+                            My Profile
                         </a>
                     </li>
 
                     <li class="nav-item">
-                        <form method="post" action="{% url 'accounts:logout' %}">
+                        <a class="nav-link"
+                           href="{% url 'rentals:rental_history' %}">
+                            My Rental History
+                        </a>
+                    </li>
+
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="/rentals/inventory/">
+                            Inventory Report
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <form method="post"
+                              action="{% url 'accounts:logout' %}">
                             {% csrf_token %}
-                            <button class="btn btn-link nav-link" type="submit">
+                            <button class="btn btn-link nav-link"
+                                    type="submit">
                                 Log Out
                             </button>
                         </form>
                     </li>
+
                     {% else %}
+
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:login' %}">
+                        <a class="nav-link"
+                           href="{% url 'accounts:login' %}">
                             Log In
                         </a>
                     </li>
+
                     {% endif %}
+
                 </ul>
             </div>
-
         </div>
     </nav>
 
